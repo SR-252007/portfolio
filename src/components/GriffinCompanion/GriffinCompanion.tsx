@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GriffinAnimState, SENSITIVITY_PRESETS, useMagic } from '../../context/MagicContext';
+import { assetUrl } from '../../utils/assetUrl';
 
 const SPRITES = {
-  sitting: '/images/griffin-sitting.png',
-  flying: '/images/griffin-flying.png',
-  playing: '/images/griffin-playing.png',
+  sitting: assetUrl('images/griffin-sitting.png'),
+  flying: assetUrl('images/griffin-flying.png'),
+  playing: assetUrl('images/griffin-playing.png'),
 } as const;
 
 /**
@@ -276,8 +277,8 @@ export function GriffinCompanion() {
       ? 'w-44 h-44'
       : 'w-72 h-72'
     : isMobile
-    ? 'w-32 h-32'
-    : 'w-48 h-48 lg:w-56 lg:h-56';
+      ? 'w-32 h-32'
+      : 'w-48 h-48 lg:w-56 lg:h-56';
 
   return (
     <div

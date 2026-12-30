@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export const ROYAL_PALETTE = {
   ivory: '#F4EFE3',
   gold: '#C8A75E',
@@ -34,8 +36,8 @@ export const PERSONAL_INFO = {
   summary:
     'Computer and Communication Engineering student at Nehru Institute of Technology, Coimbatore (expected May 2029, CGPA 9.27) passionate about Artificial Intelligence, Machine Learning, Software Development, Prompt Engineering, Robotics, and Embedded Systems. Actively explores innovative ideas through national hackathons, technical competitions, research conferences, and hands-on engineering builds.',
   languages: ['Tamil', 'English', 'French'],
-  resumeUrl: '/resume/Sharvesh_Ram_SV_Resume.docx',
-  portraitUrl: '/images/sharvesh-portrait.jpg',
+  resumeUrl: assetUrl('resume/Sharvesh_Ram_SV_Resume.docx'),
+  portraitUrl: assetUrl('images/sharvesh-portrait.jpg'),
 };
 
 export interface SkillCategory {
@@ -249,7 +251,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Competitions & Conferences',
     categories: ['Competitions & Conferences', 'Achievements', 'AI & Data Science', 'Technical Events'],
     statType: 'competition',
-    fileUrl: '/certificates/algorhythm-master-prompt.jpg',
+    fileUrl: assetUrl('certificates/algorhythm-master-prompt.jpg'),
     fileType: 'image',
     featuredWinner: true,
     detail:
@@ -266,7 +268,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Achievements',
     categories: ['Achievements', 'Competitions & Conferences', 'Technical Events'],
     statType: 'competition',
-    fileUrl: '/certificates/math-model-first-prize.jpg',
+    fileUrl: assetUrl('certificates/math-model-first-prize.jpg'),
     fileType: 'image',
     detail:
       'Awarded I Prize for outstanding performance, involvement, and dedication in the Math Model showcase.',
@@ -282,7 +284,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Competitions & Conferences',
     categories: ['Competitions & Conferences', 'Achievements', 'Technical Events'],
     statType: 'competition',
-    fileUrl: '/certificates/pi-day-paper-presentation.jpg',
+    fileUrl: assetUrl('certificates/pi-day-paper-presentation.jpg'),
     fileType: 'image',
     detail:
       'Awarded II Prize for Paper Presentation during the Pi-Day Celebration organized by the Department of Science & Humanities.',
@@ -298,7 +300,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Competitions & Conferences',
     categories: ['Competitions & Conferences', 'AI & Data Science', 'Technical Events'],
     statType: 'competition',
-    fileUrl: '/certificates/ngmsp-ai-2026-conference.pdf',
+    fileUrl: assetUrl('certificates/ngmsp-ai-2026-conference.pdf'),
     fileType: 'pdf',
     paperTitle: 'AI-Optimized Bio-Polymers for Plastic Alternatives',
     detail:
@@ -315,7 +317,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Competitions & Conferences',
     categories: ['Competitions & Conferences', 'Technical Events', 'Participation'],
     statType: 'participation',
-    fileUrl: '/certificates/technova-26-cit.jpg',
+    fileUrl: assetUrl('certificates/technova-26-cit.jpg'),
     fileType: 'image',
     detail:
       'Actively participated in the National Level Technical Hackathon "TECHNOVA 26" organized by the Department of ECE at Coimbatore Institute of Technology.',
@@ -330,7 +332,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Leadership & Participation',
     categories: ['Leadership & Participation', 'Participation'],
     statType: 'participation',
-    fileUrl: '/certificates/viksit-bharat-vbyld-2027.jpg',
+    fileUrl: assetUrl('certificates/viksit-bharat-vbyld-2027.jpg'),
     fileType: 'image',
     detail:
       'Successfully participated in the Online Quiz on Viksit Bharat Young Leaders Dialogue (VBYLD) 2027 conducted on MYBharat.',
@@ -346,7 +348,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Participation',
     categories: ['Participation', 'Leadership & Participation', 'Technical Events'],
     statType: 'participation',
-    fileUrl: '/certificates/ignita-math-bingo.jpg',
+    fileUrl: assetUrl('certificates/ignita-math-bingo.jpg'),
     fileType: 'image',
     detail:
       'Participated in Math Bingo conducted as part of National Science Day Celebrations (IGNITA 2026).',
@@ -362,7 +364,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Professional Development',
     categories: ['Professional Development', 'Workshops', 'AI & Data Science', 'Technical Events'],
     statType: 'workshop',
-    fileUrl: '/certificates/psg-ai-infrastructure.jpg',
+    fileUrl: assetUrl('certificates/psg-ai-infrastructure.jpg'),
     fileType: 'image',
     detail:
       'Attended the workshop on AI Infrastructure conducted during INFINITUM 2026 at PSG College of Technology.',
@@ -377,7 +379,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Workshops',
     categories: ['Workshops', 'Professional Development', 'Participation'],
     statType: 'workshop',
-    fileUrl: '/certificates/nit-grow-crystals-training.pdf',
+    fileUrl: assetUrl('certificates/nit-grow-crystals-training.pdf'),
     fileType: 'pdf',
     detail:
       'Participated in the hands-on training session on "How to Grow Crystals" organized by the Department of Science and Humanities – Physics.',
@@ -392,7 +394,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'AI & Data Science',
     categories: ['AI & Data Science', 'Workshops', 'Participation'],
     statType: 'workshop',
-    fileUrl: '/certificates/guvi-hcl-maang-webinar.jpg',
+    fileUrl: assetUrl('certificates/guvi-hcl-maang-webinar.jpg'),
     fileType: 'image',
     detail:
       'Participated in GUVI\'s technical webinar exploring how MAANG companies apply data science in daily business operations.',
@@ -406,7 +408,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'AI & Data Science',
     categories: ['AI & Data Science', 'Professional Development'],
     statType: 'course',
-    fileUrl: '/certificates/claude-101.pdf',
+    fileUrl: assetUrl('certificates/claude-101.pdf'),
     fileType: 'pdf',
     verifyUrl: 'https://academy.claude.com/verify/13caa242713c7ddb55e3e97a90238eee',
     detail: 'Completed the official Claude 101 Course Completion Badge awarded by Claude Academy.',
@@ -420,7 +422,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'AI & Data Science',
     categories: ['AI & Data Science', 'Professional Development'],
     statType: 'course',
-    fileUrl: '/certificates/google-foundations-data-science.pdf',
+    fileUrl: assetUrl('certificates/google-foundations-data-science.pdf'),
     fileType: 'pdf',
     verifyUrl: 'https://coursera.org/verify/2ZXAQDRPMIZG',
     detail: 'Completed Google\'s Foundations of Data Science online course offered through Coursera.',
@@ -434,7 +436,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'AI & Data Science',
     categories: ['AI & Data Science', 'Programming', 'Professional Development'],
     statType: 'course',
-    fileUrl: '/certificates/ibm-python-data-science-ai.pdf',
+    fileUrl: assetUrl('certificates/ibm-python-data-science-ai.pdf'),
     fileType: 'pdf',
     verifyUrl: 'https://coursera.org/verify/W23RAHV6JF3Y',
     detail: 'Completed IBM\'s Python for Data Science, AI & Development online course through Coursera.',
@@ -448,7 +450,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Programming',
     categories: ['Programming', 'Professional Development'],
     statType: 'course',
-    fileUrl: '/certificates/ibm-oop-java.pdf',
+    fileUrl: assetUrl('certificates/ibm-oop-java.pdf'),
     fileType: 'pdf',
     verifyUrl: 'https://coursera.org/verify/6UA2GZWCUOX5',
     detail: 'Completed IBM\'s Object Oriented Programming in Java online course offered through Coursera.',
@@ -462,7 +464,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Professional Development',
     categories: ['Professional Development', 'AI & Data Science'],
     statType: 'course',
-    fileUrl: '/certificates/forage-ai-workplace.pdf',
+    fileUrl: assetUrl('certificates/forage-ai-workplace.pdf'),
     fileType: 'pdf',
     credentialCode: '6b23ffba70af8b131e951530',
     detail:
@@ -478,7 +480,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Programming',
     categories: ['Programming', 'AI & Data Science', 'Professional Development'],
     statType: 'course',
-    fileUrl: '/certificates/iitb-r-training.pdf',
+    fileUrl: assetUrl('certificates/iitb-r-training.pdf'),
     fileType: 'pdf',
     credentialCode: '4522404JWI',
     scoreNote: 'Credits: 2 · Score: 95.00%',
@@ -495,7 +497,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Programming',
     categories: ['Programming', 'Professional Development'],
     statType: 'course',
-    fileUrl: '/certificates/iitb-javascript.pdf',
+    fileUrl: assetUrl('certificates/iitb-javascript.pdf'),
     fileType: 'pdf',
     credentialCode: '4522404OL7',
     scoreNote: 'Credits: 2 · Score: 87.50%',
@@ -511,7 +513,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Professional Development',
     categories: ['Professional Development'],
     statType: 'course',
-    fileUrl: '/certificates/google-digital-marketing.pdf',
+    fileUrl: assetUrl('certificates/google-digital-marketing.pdf'),
     fileType: 'pdf',
     verifyUrl: 'https://coursera.org/verify/TGF750YNE3ZP',
     detail: 'Completed Google\'s Foundations of Digital Marketing and E-commerce course offered through Coursera.',
@@ -525,7 +527,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     primaryCategory: 'Programming',
     categories: ['Programming', 'Professional Development'],
     statType: 'course',
-    fileUrl: '/certificates/simplilearn-c-programming.pdf',
+    fileUrl: assetUrl('certificates/simplilearn-c-programming.pdf'),
     fileType: 'pdf',
     credentialCode: '9238537',
     detail: 'Completed the C Programming Basics online course on Simplilearn SkillUP (Certificate Code: 9238537).',
@@ -557,7 +559,7 @@ export const EVENTS_MEMORIES: EventMemory[] = [
     category: 'Participation · Contest Moment',
     caption:
       'Captured during the certificate presentation moment at the Prompt Engineering Contest held at Sri Eshwar College of Engineering during Thiran 2026.',
-    imageUrl: '/events/thiran-2026-prompt-contest.jpg',
+    imageUrl: assetUrl('events/thiran-2026-prompt-contest.jpg'),
   },
 ];
 

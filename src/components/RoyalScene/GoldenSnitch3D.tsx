@@ -3,6 +3,9 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { SENSITIVITY_PRESETS, useMagic } from '../../context/MagicContext';
+import { assetUrl } from '../../utils/assetUrl';
+
+const SNITCH_GLB = assetUrl('models/golden-snitch.glb');
 
 interface SnitchProps {
   visible: boolean;
@@ -21,7 +24,7 @@ function SnitchGLBMesh({
   leftWingRef: React.RefObject<THREE.Group>;
   rightWingRef: React.RefObject<THREE.Group>;
 }) {
-  const gltf = useGLTF('/models/golden-snitch.glb');
+  const gltf = useGLTF(SNITCH_GLB);
 
   const { bodyGeo, rightWingGeo, leftWingGeo } = useMemo(() => {
     let bGeo: THREE.BufferGeometry | null = null;
@@ -232,10 +235,10 @@ export function GoldenSnitch3D({ visible, mobile }: SnitchProps) {
     const smooth = reducedMotion
       ? 18
       : introOpen
-      ? 6
-      : mobile && (bus.current.isTouchActive || recentTouch)
-      ? preset.touchSnitchFollow
-      : preset.snitchFollow;
+        ? 6
+        : mobile && (bus.current.isTouchActive || recentTouch)
+          ? preset.touchSnitchFollow
+          : preset.snitchFollow;
     posRef.current.x = THREE.MathUtils.damp(posRef.current.x, targetX, smooth, dt);
     posRef.current.y = THREE.MathUtils.damp(posRef.current.y, targetY, smooth, dt);
     posRef.current.z = THREE.MathUtils.damp(posRef.current.z, targetZ, 5, dt);
@@ -312,4 +315,4 @@ export function GoldenSnitch3D({ visible, mobile }: SnitchProps) {
   );
 }
 
-useGLTF.preload('/models/golden-snitch.glb');
+useGLTF.preload(SNITCH_GLB);

@@ -13,6 +13,11 @@ Nehru Institute of Technology, Coimbatore
 - **Events & Memories**: Dedicated gallery preserving event photographs separately from certificate scans
 - **Project Showcase**: SpectraMind, Smart Curriculum Activity & Attendance App, Arduino Line Following Robot, Arduino Ultrasonic Radar System, and ESP32 OLED Display Projects
 
+## Live Site
+Hosted via **GitHub Pages**: https://sr-252007.github.io/portfolio/
+
+Pushes to `main` automatically build and deploy via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+
 ## Run Locally
 ```bash
 npm install
@@ -23,6 +28,3 @@ npm run dev
 ```bash
 npm run build
 ```
-
----
-*Golden Snitch base STL by Porda (CC BY-NC-SA 4.0).*
