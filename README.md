@@ -24,5 +24,3 @@ npm run dev
 npm run build
 ```
 
----
-*Golden Snitch base STL by Porda (CC BY-NC-SA 4.0).*
