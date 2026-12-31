@@ -288,9 +288,7 @@ export function Contact() {
             <Crown className="w-4 h-4 text-gold-dark" />
             <span>© 2026 Sharvesh Ram S V</span>
           </div>
-          <p className="text-center">
-            Crafted with The Royal Magic · Golden Snitch base STL by Porda (CC BY-NC-SA 4.0)
-          </p>
+          <p className="text-center">Crafted with The Royal Magic</p>
         </footer>
       </div>
     </section>

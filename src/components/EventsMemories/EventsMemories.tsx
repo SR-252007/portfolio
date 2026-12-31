@@ -51,6 +51,7 @@ export function EventsMemories() {
                     src={mem.imageUrl}
                     alt={mem.title}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full max-h-[460px] object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <button

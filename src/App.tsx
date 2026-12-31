@@ -1,9 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MagicProvider, SectionId, useMagic } from './context/MagicContext';
-import { RoyalCanvasStage } from './components/RoyalScene/RoyalCanvasStage';
 import { GriffinCompanion } from './components/GriffinCompanion/GriffinCompanion';
 import { LoadingScreen } from './components/LoadingScreen/LoadingScreen';
 import { Navbar } from './components/Navbar/Navbar';
@@ -17,6 +16,13 @@ import { Timeline } from './components/Timeline/Timeline';
 import { Contact } from './components/Contact/Contact';
 import { CompanionDock } from './components/CompanionDock/CompanionDock';
 import { TouchRippleLayer } from './components/TouchRipple/TouchRippleLayer';
+
+// Lazy-load the Three.js WebGL stage so the Hero & UI paint instantaneously
+const RoyalCanvasStage = lazy(() =>
+  import('./components/RoyalScene/RoyalCanvasStage').then((m) => ({
+    default: m.RoyalCanvasStage,
+  }))
+);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,7 +44,7 @@ function PortfolioShell() {
     if (reducedMotion || introOpen) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -79,11 +85,13 @@ function PortfolioShell() {
 
   return (
     <div className="relative min-h-screen bg-navy text-ivory">
-      {/* Crisp transparent voxel Griffin companion from the user's uploaded sheet (zero Z-fighting!) */}
+      {/* Crisp transparent voxel Griffin companion */}
       <GriffinCompanion />
 
-      {/* Unified 3D WebGL stage: Golden Snitch cursor + golden sparkle particles */}
-      <RoyalCanvasStage />
+      {/* Lazy-loaded 3D WebGL stage: Golden Snitch cursor + golden sparkle particles */}
+      <Suspense fallback={null}>
+        <RoyalCanvasStage />
+      </Suspense>
 
       {/* Instant visual golden ripple rings on tap/click & Griffin touch */}
       <TouchRippleLayer />
@@ -99,7 +107,7 @@ function PortfolioShell() {
         className={
           introOpen
             ? 'opacity-0 pointer-events-none h-screen overflow-hidden'
-            : 'opacity-100 transition-opacity duration-700'
+            : 'opacity-100 transition-opacity duration-500'
         }
       >
         <Hero />

@@ -199,6 +199,8 @@ export function Hero() {
                 <img
                   src={PERSONAL_INFO.portraitUrl}
                   alt="Sharvesh Ram S V – Professional Portrait"
+                  decoding="async"
+                  fetchPriority="high"
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy/85 via-navy/25 to-transparent" />

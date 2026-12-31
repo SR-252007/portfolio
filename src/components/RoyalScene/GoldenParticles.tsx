@@ -3,8 +3,8 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useMagic } from '../../context/MagicContext';
 
-const AMBIENT_COUNT = 85;
-const TRAIL_COUNT = 75;
+const AMBIENT_COUNT = 55;
+const TRAIL_COUNT = 55;
 
 function createGlowSpriteTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas');

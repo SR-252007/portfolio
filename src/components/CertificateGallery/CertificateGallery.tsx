@@ -59,6 +59,7 @@ function OriginalCertPreview({ cert }: { cert: CertificateRecord }) {
           src={cert.fileUrl}
           alt={cert.title}
           loading="lazy"
+          decoding="async"
           onError={() => setImgError(true)}
           className="max-w-full max-h-full w-auto h-auto object-contain rounded-[4px]"
         />
@@ -66,24 +67,27 @@ function OriginalCertPreview({ cert }: { cert: CertificateRecord }) {
     );
   }
 
-  // Real embedded original PDF preview (non-interactive thumbnail layer so card hover/click works smoothly)
+  // Lightweight instant-loading card preview for original PDFs (avoids mounting 11 heavy PDFium
+  // renderers simultaneously on scroll). The full original PDF loads on-demand inside the viewer!
   if (cert.fileType === 'pdf') {
     return (
-      <div className="relative w-full aspect-[4/3] bg-white rounded-lg overflow-hidden border border-gold/45">
-        <object
-          data={`${cert.fileUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-          type="application/pdf"
-          aria-label={cert.title}
-          className="w-full h-full pointer-events-none"
-        >
-          <div className="w-full h-full flex flex-col items-center justify-center bg-ivory text-navy p-4 text-center">
-            <FileText className="w-10 h-10 text-burgundy mb-2" />
-            <span className="font-display text-xs uppercase tracking-widest">Original PDF Ready</span>
-            <span className="text-[11px] text-charcoal/70 mt-1">{cert.issuer}</span>
-          </div>
-        </object>
-        {/* Subtle click-catcher badge */}
-        <span className="pointer-events-none absolute top-2 right-2 px-2 py-0.5 rounded bg-navy/85 text-gold-light border border-gold/50 text-[9px] font-mono uppercase tracking-wider">
+      <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden border border-gold/55 bg-gradient-to-br from-navy via-navy-deep to-navy-light flex flex-col items-center justify-center p-4 text-center text-ivory">
+        <div className="pointer-events-none absolute inset-2 rounded border border-gold/25" />
+        <div className="w-12 h-12 rounded-full bg-gold/15 border border-gold/60 flex items-center justify-center mb-2.5 shadow-gold-sm">
+          <FileText className="w-6 h-6 text-gold-light" />
+        </div>
+        <span className="font-display text-[11px] uppercase tracking-[0.2em] text-gold-light font-semibold">
+          Official PDF Certificate
+        </span>
+        <span className="text-[11px] text-ivory/75 mt-1 line-clamp-1 max-w-[90%]">
+          {cert.issuer}
+        </span>
+        {cert.scoreNote && (
+          <span className="mt-2 px-2.5 py-0.5 rounded-full bg-emerald-royal/85 border border-gold/40 text-[10px] font-mono text-ivory">
+            {cert.scoreNote}
+          </span>
+        )}
+        <span className="pointer-events-none absolute top-2 right-2 px-2 py-0.5 rounded bg-burgundy/90 text-gold-light border border-gold/50 text-[9px] font-mono uppercase tracking-wider">
           PDF
         </span>
       </div>

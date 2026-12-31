@@ -11,7 +11,7 @@ export function LoadingScreen() {
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 1350;
+    const duration = 520;
     let raf = 0;
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
